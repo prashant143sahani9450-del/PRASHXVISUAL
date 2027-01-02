@@ -244,7 +244,7 @@ $('#ask').onclick=()=>{form.hidden=false;after.textContent='';box.showModal()};
 $('#shut').onclick=()=>box.close();
 form.onsubmit=async ev=>{ev.preventDefault();const d=Object.fromEntries(new FormData(form));if(d._honey)return;
  $('#go').disabled=true;$('#go').textContent='Sending…';after.textContent='';
- try{const r=await fetch('https://formsubmit.co/ajax/'+ME.email,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...d,_subject:'New enquiry from '+d.name})});
+ try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...d,access_key:'e7a44377-7652-49bf-b124-b21c35eb8828',subject:'New enquiry from '+d.name,from_name:ME.brand})});
   const j=await r.json();if(!r.ok||String(j.success)!=='true')throw 0;
   form.reset();form.hidden=true;after.textContent='Enquiry sent. I will reply soon.'}
  catch(_){const subject='Video editing enquiry from '+d.name,text=d.message+'\n\nName: '+d.name+'\nContact: '+d.contact,q=encodeURIComponent;
