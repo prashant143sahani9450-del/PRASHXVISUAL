@@ -242,17 +242,11 @@ player.addEventListener('close',()=>{reel.pause();reel.removeAttribute('src');re
 player.onclick=e=>{if(e.target===player)player.close()};
 $('#ask').onclick=()=>{form.hidden=false;after.textContent='';box.showModal()};
 $('#shut').onclick=()=>box.close();
-form.onsubmit=async ev=>{ev.preventDefault();const d=Object.fromEntries(new FormData(form));if(d._honey)return;
- $('#go').disabled=true;$('#go').textContent='Sending…';after.textContent='';
- try{const r=await fetch('https://formsubmit.co/ajax/'+ME.email,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...d,_subject:'New enquiry from '+d.name})});
-  const j=await r.json();if(!r.ok||String(j.success)!=='true')throw new Error(j.message);
-  form.reset();form.hidden=true;after.textContent='Enquiry sent. I will reply soon.'}
- catch(err){const subject='Video editing enquiry from '+d.name,text=d.message+'\n\nName: '+d.name+'\nContact: '+d.contact,q=encodeURIComponent;
-  after.textContent='Not sent yet ('+err.message+'). Send it from your own email, or copy it and send it to '+ME.email+'.';
-  const g=el('a','btn');g.textContent='Open in Gmail';g.target='_blank';g.rel='noopener';g.href=`https://mail.google.com/mail/?view=cm&fs=1&to=${q(ME.email)}&su=${q(subject)}&body=${q(text)}`;
-  const c=el('button','btn');c.type='button';c.textContent='Copy message';c.onclick=()=>navigator.clipboard.writeText(text).then(()=>c.textContent='Copied').catch(()=>{after.append(el('br'),text)});
-  after.append(el('br'),g,c)}
- $('#go').disabled=false;$('#go').textContent='Send enquiry'};
+/* seedha FormSubmit par bhejta hai; uska jawab nayi tab mein dikhta hai */
+form.action='https://formsubmit.co/'+ME.email;form.method='POST';form.target='_blank';
+const subj=el('input');subj.type='hidden';subj.name='_subject';form.append(subj);
+form.onsubmit=()=>{subj.value='New enquiry from '+form.elements.name.value;
+ setTimeout(()=>{form.reset();form.hidden=true;after.textContent='Finish sending in the new tab.'},100)};
 
 /* red light ribbon + sparks */
 const cv=$('#ribbon'),cx=cv.getContext('2d');let W,H,last=0,reach=still?1:0;
